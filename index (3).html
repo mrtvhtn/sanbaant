@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Большое путешествие Арслңа — Урок 1</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.15);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.5rem;
+    }
+    header .sub {
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+    .parent-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .parent-btn:hover { background: rgba(255,255,255,0.28); }
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .steps {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .toggle-ru {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-ru input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+    body.hide-ru .ru-hint {
+      display: none !important;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+    /* МУЛЬТ-СЦЕНА */
+    .cartoon-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 58%, #fef3c7 58%, #fde68a 100%);
+      border: 2px solid #93c5fd;
+      margin: 14px 0 18px 0;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .cartoon-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 270px;
+    }
+    .cartoon-caption {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #bfdbfe;
+    }
+    @keyframes boyBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes armWave {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-28deg); }
+      70% { transform: rotate(12deg); }
+    }
+    @keyframes itemFly1 {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      45% { transform: translate(95px, -35px) scale(1.1) rotate(12deg); opacity: 1; }
+      75% { transform: translate(175px, 28px) scale(0.55); opacity: 0; }
+      100% { transform: translate(0, 0) scale(0); opacity: 0; }
+    }
+    @keyframes itemFly2 {
+      0%, 30% { transform: translate(0, 0) scale(1); opacity: 1; }
+      65% { transform: translate(75px, -42px) scale(1.1) rotate(-15deg); opacity: 1; }
+      90% { transform: translate(145px, 25px) scale(0.55); opacity: 0; }
+      100% { transform: translate(0, 0) scale(0); opacity: 0; }
+    }
+    @keyframes lidBounce {
+      0%, 72%, 100% { transform: rotate(0deg); }
+      80% { transform: rotate(10deg); }
+      88% { transform: rotate(-4deg); }
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-15px); }
+      50% { transform: translateX(15px); }
+      100% { transform: translateX(-15px); }
+    }
+    .anim-boy { animation: boyBob 2.2s ease-in-out infinite; }
+    .anim-arm { transform-origin: 182px 138px; animation: armWave 2.2s ease-in-out infinite; }
+    .anim-item1 { animation: itemFly1 4.2s ease-in-out infinite; }
+    .anim-item2 { animation: itemFly2 4.2s ease-in-out infinite; }
+    .anim-lid { transform-origin: 315px 158px; animation: lidBounce 4.2s ease-in-out infinite; }
+    .anim-cloud { animation: cloudDrift 9s ease-in-out infinite; }
+
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .hero-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      transition: transform 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+    .hero-card:hover {
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+    }
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .avatar {
+      font-size: 2rem;
+      background: var(--primary-light);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .hero-role {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .kalmyk-phrase {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+    .ru-hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-slow { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .btn-slow.active { background: #f59e0b; color: #fff; }
+    .btn-audio {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .item-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .item-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+    .item-card.packed {
+      border-color: var(--success);
+      background: #f0fdf4;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .item-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .item-emoji { font-size: 2.4rem; margin-bottom: 6px; }
+    .item-klm { font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .prompt-box {
+      background: #fefce8;
+      border: 2px solid #fde047;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .passport {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      margin: 16px 0;
+    }
+    .passport h3 { margin-top: 0; color: #fbbf24; letter-spacing: 0.5px; }
+    .badge {
+      display: inline-block;
+      background: var(--success);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+    .hidden { display: none; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      max-width: 540px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>🌍 Большое путешествие Арслңа</h1>
+          <div class="sub">Урок 1 • Доброе утро! Собираем чемодан</div>
+        </div>
+        <button class="parent-btn" onclick="toggleModal(true)">ℹ️ Для родителей и педагогов</button>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="steps" id="stepTabs">
+        <button class="step-pill active" onclick="goStep(1)">1. Утро в семье</button>
+        <button class="step-pill" onclick="goStep(2)">2. Вещи в комнате</button>
+        <button class="step-pill" onclick="goStep(3)">3. Игра: Чемодан</button>
+        <button class="step-pill" onclick="goStep(4)">4. Паспорт</button>
+      </div>
+      <label class="toggle-ru">
+        <input type="checkbox" id="ruToggle" checked onchange="toggleRu(this.checked)" />
+        Подсказки на русском
+      </label>
+    </div>
+
+    <!-- ЭТАП 1 -->
+    <section id="step1" class="card">
+      <h2>☀ Этап 1. Доброе утро перед дорогой!</h2>
+
+      <!-- ВСТРОЕННЫЙ МУЛЬТ-РОЛИК: АРСЛҢ СОБИРАЕТ ЧЕМОДАН -->
+      <div class="cartoon-stage">
+        <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Мультфильм: мальчик Арслң собирает чемодан">
+          <!-- Окно с видом на утреннюю степь и солнце -->
+          <rect x="36" y="24" width="130" height="95" rx="10" fill="#38bdf8" stroke="#ffffff" stroke-width="5"/>
+          <circle cx="132" cy="52" r="16" fill="#fde047"/>
+          <g class="anim-cloud">
+            <ellipse cx="75" cy="48" rx="18" ry="8" fill="#ffffff" opacity="0.9"/>
+            <ellipse cx="88" cy="45" rx="14" ry="7" fill="#ffffff" opacity="0.9"/>
+          </g>
+          <!-- Зелёные холмы степи в окне -->
+          <path d="M38 95 Q80 78 125 94 T164 90 L164 117 L38 117 Z" fill="#4ade80"/>
+          <line x1="101" y1="24" x2="101" y2="119" stroke="#ffffff" stroke-width="3"/>
+          <line x1="36" y1="72" x2="166" y2="72" stroke="#ffffff" stroke-width="3"/>
+
+          <!-- Ковёр с калмыцким орнаментом на полу -->
+          <ellipse cx="310" cy="208" rx="220" ry="22" fill="#f59e0b" opacity="0.35"/>
+          <ellipse cx="310" cy="208" rx="190" ry="15" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="10 6"/>
+
+          <!-- Мальчик Арслң -->
+          <g class="anim-boy">
+            <!-- Ноги и обувь (һосн) -->
+            <rect x="156" y="172" width="14" height="30" rx="6" fill="#1e3a8a"/>
+            <rect x="178" y="172" width="14" height="30" rx="6" fill="#1e3a8a"/>
+            <ellipse cx="161" cy="204" rx="12" ry="6" fill="#ef4444"/>
+            <ellipse cx="185" cy="204" rx="12" ry="6" fill="#ef4444"/>
+            <!-- Туловище (синяя футболка с золотым узором) -->
+            <rect x="148" y="122" width="52" height="54" rx="16" fill="#2563eb"/>
+            <circle cx="174" cy="146" r="9" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+            <!-- Левая рука -->
+            <path d="M150 132 Q132 150 144 166" fill="none" stroke="#fed7aa" stroke-width="11" stroke-linecap="round"/>
+            <!-- Правая рука (машет и складывает вещи) -->
+            <g class="anim-arm">
+              <path d="M196 132 Q222 122 232 138" fill="none" stroke="#fed7aa" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="233" cy="139" r="6" fill="#fed7aa"/>
+            </g>
+            <!-- Голова -->
+            <circle cx="174" cy="92" r="28" fill="#fed7aa"/>
+            <!-- Тёмные волосы -->
+            <path d="M146 88 C146 62, 202 62, 202 88 C196 76, 154 76, 146 88 Z" fill="#1e293b"/>
+            <!-- Калмыцкая шапочка (махла) с красной кисточкой -->
+            <path d="M148 76 Q174 52 200 76 Z" fill="#1d4ed8"/>
+            <rect x="146" y="73" width="56" height="7" rx="3.5" fill="#fbbf24"/>
+            <circle cx="174" cy="57" r="4.5" fill="#ef4444"/>
+            <!-- Глаза и улыбка -->
+            <circle cx="164" cy="91" r="3.2" fill="#0f172a"/>
+            <circle cx="184" cy="91" r="3.2" fill="#0f172a"/>
+            <circle cx="158" cy="98" r="3.5" fill="#fda4af" opacity="0.7"/>
+            <circle cx="190" cy="98" r="3.5" fill="#fda4af" opacity="0.7"/>
+            <path d="M166 101 Q174 109 182 101" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Открытый чемодан -->
+          <g>
+            <!-- Нижняя часть чемодана -->
+            <rect x="315" y="156" width="125" height="50" rx="10" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+            <rect x="332" y="156" width="10" height="50" fill="#fbbf24"/>
+            <rect x="412" y="156" width="10" height="50" fill="#fbbf24"/>
+            <!-- Колёсики -->
+            <circle cx="332" cy="210" r="6" fill="#1e293b"/>
+            <circle cx="422" cy="210" r="6" fill="#1e293b"/>
+            <!-- Откинутая крышка чемодана -->
+            <g class="anim-lid">
+              <path d="M315 156 L300 104 Q298 95 308 95 L425 95 Q434 95 432 105 L438 156 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+              <rect x="314" y="106" width="110" height="42" rx="6" fill="#fee2e2"/>
+            </g>
+          </g>
+
+          <!-- Летящие в чемодан вещи (носки и книга) -->
+          <g class="anim-item1">
+            <rect x="235" y="112" width="34" height="24" rx="5" fill="#3b82f6" stroke="#ffffff" stroke-width="2"/>
+            <text x="252" y="128" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">НОМ</text>
+          </g>
+          <g class="anim-item2">
+            <circle cx="268" cy="126" r="14" fill="#f97316" stroke="#ffffff" stroke-width="2"/>
+            <text x="268" y="131" font-size="14" text-anchor="middle">🧦</text>
+          </g>
+
+          <!-- Бабушка Ээҗ и Дедушка Аав улыбаются справа -->
+          <g transform="translate(475, 85)">
+            <circle cx="35" cy="30" r="22" fill="#fed7aa"/>
+            <path d="M13 28 Q35 2 57 28" fill="#cbd5e1"/>
+            <rect x="15" y="54" width="40" height="58" rx="14" fill="#7c3aed"/>
+            <circle cx="28" cy="29" r="2.5" fill="#0f172a"/>
+            <circle cx="42" cy="29" r="2.5" fill="#0f172a"/>
+            <path d="M29 37 Q35 43 41 37" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+            <text x="35" y="126" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Ээҗ</text>
+          </g>
+        </svg>
+        <div class="cartoon-caption">
+          <span>🎬 Арслң собирает чемодан в путешествие!</span>
+          <span style="font-size: 0.8rem; color: #64748b;">Нажимай на героев ниже 👇</span>
+        </div>
+      </div>
+
+      <p>Нажимай на героев, чтобы услышать, как бабушка (<strong>Ээҗ</strong>), дедушка (<strong>Аав</strong>) и внук <strong>Арслң</strong> здороваются утром перед путешествием.</p>
+
+      <div class="dialogue-grid">
+        <div class="hero-card" onclick="speak('Сән хонвч, көвүм!')">
+          <div class="hero-head">
+            <div class="avatar">👵🏻</div>
+            <div class="hero-role">Ээҗ (Бабушка) и Аав (Дедушка) → Арслңу</div>
+          </div>
+          <div class="kalmyk-phrase">«Сән хонвч, көвүм!»</div>
+          <div class="ru-hint">Доброе утро, сынок! (буквально: «Хорошо ли переночевал, мальчик мой?» — так ласково обращаются к младшему в семье)</div>
+          <button class="btn btn-audio">🔊 Слушать</button>
+        </div>
+
+        <div class="hero-card" onclick="speak('Сән хонвт, аав!')">
+          <div class="hero-head">
+            <div class="avatar">👦🏻</div>
+            <div class="hero-role">Арслң → Дедушке</div>
+          </div>
+          <div class="kalmyk-phrase">«Сән хонвт, аав!»</div>
+          <div class="ru-hint">Доброе утро, дедушка! (уважительное обращение к старшему)</div>
+          <button class="btn btn-audio">🔊 Слушать</button>
+        </div>
+
+        <div class="hero-card" onclick="speak('Сән хонвт, ээҗ!')">
+          <div class="hero-head">
+            <div class="avatar">👦🏻</div>
+            <div class="hero-role">Арслң → Бабушке</div>
+          </div>
+          <div class="kalmyk-phrase">«Сән хонвт, ээҗ!»</div>
+          <div class="ru-hint">Доброе утро, бабушка!</div>
+          <button class="btn btn-audio">🔊 Слушать</button>
+        </div>
+
+        <div class="hero-card" onclick="speak('Менд! Билет, паспорт — тиим! Чемодан!')">
+          <div class="hero-head">
+            <div class="avatar">👴🏻</div>
+            <div class="hero-role">Аав (Дедушка)</div>
+          </div>
+          <div class="kalmyk-phrase">«Менд! Билет, паспорт — тиим! Чемодан!»</div>
+          <div class="ru-hint">Здравствуй! Билет, паспорт — на месте! Собираем чемодан!</div>
+          <button class="btn btn-audio">🔊 Слушать</button>
+        </div>
+      </div>
+
+      <div class="nav-row" style="justify-content: flex-end;">
+        <button class="btn btn-primary" onclick="goStep(2)">Выбирать вещи →</button>
+      </div>
+    </section>
+
+    <!-- ЭТАП 2 -->
+    <section id="step2" class="card hidden">
+      <h2>🧳 Этап 2. Что Арслң берёт в чемодан?</h2>
+      <p>Нажимай на предметы, чтобы услышать их названия по-калмыцки. Нажми <strong>«🐌 Медленно»</strong>, чтобы чётко расслушать каждый звук.</p>
+
+      <div style="margin-bottom: 12px;">
+        <button class="btn btn-slow" id="slowBtn" onclick="toggleSlow()">🐌 Медленно: ВЫКЛ</button>
+      </div>
+
+      <div class="items-grid" id="vocabGrid"></div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goStep(1)">← Назад</button>
+        <button class="btn btn-primary" onclick="goStep(3)">Играть: Упакуй чемодан! 🎮</button>
+      </div>
+    </section>
+
+    <!-- ЭТАП 3 -->
+    <section id="step3" class="card hidden">
+      <h2>🎮 Этап 3. Помоги Арслңу собрать чемодан!</h2>
+      <p>Бабушка и дедушка называют вещь, а ты нажми на нужный предмет, чтобы положить его в чемодан.</p>
+
+      <div class="prompt-box" id="gamePrompt"></div>
+      <div style="font-weight: 700; margin-bottom: 10px;" id="packedCounter">🧳 В чемодане уже лежит: 0 / 6</div>
+
+      <div class="items-grid" id="gameGrid"></div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goStep(2)">← Повторить слова</button>
+        <button class="btn btn-primary hidden" id="toAirportBtn" onclick="goStep(4)">В аэропорт! ✈</button>
+      </div>
+    </section>
+
+    <!-- ЭТАП 4 -->
+    <section id="step4" class="card hidden">
+      <h2>✈ Ура! Чемодан собран, едем в аэропорт!</h2>
+      <p>Ты отлично помог Арслңу, бабушке (<strong>Ээҗ</strong>) и дедушке (<strong>Аав</strong>). Без скучных правил — ты уже понимаешь первые калмыцкие слова на слух!</p>
+
+      <div class="passport">
+        <h3>🛂🌍 ПАСПОРТ ПУТЕШЕСТВЕННИКА</h3>
+        <p style="margin: 6px 0;"><strong>Пройдено:</strong> Урок 1 («Утро и сборы в дорогу»)</p>
+        <p style="margin: 6px 0;"><strong>Выучено:</strong> 12 слов и утренние приветствия</p>
+        <div class="badge">✅ УРОК 1 ПРОЙДЕН • НААДЫЙ! (Поиграем!)</div>
+      </div>
+
+      <p><strong>Следующая остановка (Урок 2):</strong> Париж, уютное кафе и круассаны! 🥐</p>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="restartLesson()">🔄 Пройти урок заново</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ РОДИТЕЛЕЙ -->
+  <div class="modal-backdrop" id="parentModal" onclick="if(event.target===this) toggleModal(false)">
+    <div class="modal">
+      <h3 style="margin-top:0; color: var(--primary);">ℹ️ Для родителей и педагогов</h3>
+      <p><strong>Методическая основа:</strong> педагогика К. Д. Ушинского (от тепла семьи и живой речи — к слову) и принципы когнитивной психолингвистики CNRS (слуховое восприятие мелодики фразы и визуальный контекст).</p>
+      <p><strong>Культурный контекст:</strong> в калмыцкой семье старших уважительно называют <em>Ээҗ</em> (бабушка) и <em>Аав</em> (дедушка), а в приветствиях и просьбах используются естественные для носителей формы вежливости.</p>
+      <p><strong>Рекомендация:</strong> на втором прохождении отключите галочку «Подсказки на русском» в верхней панели, чтобы ребёнок ориентировался только на голос.</p>
+      <div style="text-align: right; margin-top: 16px;">
+        <button class="btn btn-primary" onclick="toggleModal(false)">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 1, emoji: "🧦", klm: "өөмсн", ru: "носки", speaker: "👵🏻 Ээҗ (Бабушка)" },
+      { id: 2, emoji: "👕", klm: "киилг", ru: "рубашка / футболка", speaker: "👴🏻 Аав (Дедушка)" },
+      { id: 3, emoji: "👖", klm: "шалвр", ru: "брюки / штаны", speaker: "👵🏻 Ээҗ (Бабушка)" },
+      { id: 4, emoji: "👟", klm: "һосн", ru: "обувь / кроссовки", speaker: "👴🏻 Аав (Дедушка)" },
+      { id: 5, emoji: "🧢", klm: "махла", ru: "шапка / кепка", speaker: "👵🏻 Ээҗ (Бабушка)" },
+      { id: 6, emoji: "📘", klm: "ном", ru: "книга", speaker: "👴🏻 Аав (Дедушка)" },
+      { id: 7, emoji: "🪥", klm: "шүднә щётк", ru: "зубная щётка", speaker: "👵🏻 Ээҗ (Бабушка)" },
+      { id: 8, emoji: "🧴", klm: "усн", ru: "вода", speaker: "👴🏻 Аав (Дедушка)" },
+      { id: 9, emoji: "🍎", klm: "альмн", ru: "яблоко", speaker: "👵🏻 Ээҗ (Бабушка)" },
+      { id: 10, emoji: "🧸", klm: "наадһа", ru: "игрушка", speaker: "👵🏻 Ээҗ (Бабушка)" },
+      { id: 11, emoji: "🎒", klm: "үүрцг", ru: "рюкзак", speaker: "👴🏻 Аав (Дедушка)" },
+      { id: 12, emoji: "🧣", klm: "күзүвч", ru: "шарф", speaker: "👵🏻 Ээҗ (Бабушка)" }
+    ];
+
+    let isSlow = false;
+    let gameTargets = [];
+    let currentTargetIdx = 0;
+    let packedIds = new Set();
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ru-RU";
+      u.rate = isSlow ? 0.65 : 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleSlow() {
+      isSlow = !isSlow;
+      const btn = document.getElementById("slowBtn");
+      btn.textContent = isSlow ? "🐌 Медленно: ВКЛ" : "🐌 Медленно: ВЫКЛ";
+      btn.classList.toggle("active", isSlow);
+    }
+
+    function toggleRu(show) {
+      document.body.classList.toggle("hide-ru", !show);
+    }
+
+    function toggleModal(open) {
+      document.getElementById("parentModal").classList.toggle("open", open);
+    }
+
+    function goStep(step) {
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById("step" + n).classList.toggle("hidden", n !== step);
+      });
+      document.querySelectorAll(".step-pill").forEach((pill, idx) => {
+        pill.classList.toggle("active", idx + 1 === step);
+      });
+      if (step === 3 && gameTargets.length === 0) initGame();
+    }
+
+    function renderVocab() {
+      const grid = document.getElementById("vocabGrid");
+      grid.innerHTML = ITEMS.map(item => `
+        <div class="item-card" onclick="speak('${item.klm}')">
+          <div class="item-emoji">${item.emoji}</div>
+          <div class="item-klm">${item.klm}</div>
+          <div class="ru-hint">${item.ru}</div>
+          <button class="btn btn-audio">🔊</button>
+        </div>
+      `).join("");
+    }
+
+    function initGame() {
+      packedIds.clear();
+      currentTargetIdx = 0;
+      gameTargets = [...ITEMS].sort(() => Math.random() - 0.5).slice(0, 6);
+      document.getElementById("toAirportBtn").classList.add("hidden");
+      renderGame();
+    }
+
+    function renderGame() {
+      document.getElementById("packedCounter").textContent = `🧳 В чемодане уже лежит: ${packedIds.size} / 6`;
+      const promptEl = document.getElementById("gamePrompt");
+
+      if (currentTargetIdx >= gameTargets.length) {
+        promptEl.innerHTML = `<strong>🎉 Все 6 вещей собраны! Нажимай «В аэропорт! ✈»</strong>`;
+        document.getElementById("toAirportBtn").classList.remove("hidden");
+      } else {
+        const t = gameTargets[currentTargetIdx];
+        promptEl.innerHTML = `
+          <div style="font-weight:700; margin-bottom:4px;">${t.speaker} просит:</div>
+          <div class="kalmyk-phrase">«Арслң, ${t.klm}! <button class="btn btn-audio" onclick="speak('Арслң, ${t.klm}!')">🔊</button>»</div>
+          <div class="ru-hint">Положи в чемодан: <strong>${t.ru}</strong></div>
+          <div style="font-size:0.9rem;">Выбери правильную картинку ниже 👇</div>
+        `;
+      }
+
+      const grid = document.getElementById("gameGrid");
+      grid.innerHTML = ITEMS.map(item => {
+        const isPacked = packedIds.has(item.id);
+        return `
+          <div class="item-card ${isPacked ? "packed" : ""}" id="gitem-${item.id}" onclick="pickItem(${item.id})">
+            <div class="item-emoji">${item.emoji}</div>
+            <div class="item-klm">${item.klm}</div>
+            <div class="ru-hint">${item.ru}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickItem(id) {
+      if (currentTargetIdx >= gameTargets.length) return;
+      const target = gameTargets[currentTargetIdx];
+      if (id === target.id) {
+        packedIds.add(id);
+        currentTargetIdx++;
+        speak("Сән! Тиим!");
+        renderGame();
+      } else {
+        const card = document.getElementById("gitem-" + id);
+        card.classList.add("wrong");
+        setTimeout(() => card.classList.remove("wrong"), 500);
+      }
+    }
+
+    function restartLesson() {
+      gameTargets = [];
+      goStep(1);
+    }
+
+    renderVocab();
+  </script>
+</body>
+</html>
