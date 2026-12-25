@@ -11,11 +11,62 @@ var E_CHAT = [
   }
 ];
 
+function kalmykToPhonetic(text) {
+  var s = String(text || '').replace(/[*#_`~👵🏻🎙🔊]/g, '');
+  var map = [
+    [/Мендвт/gi, 'Мэндвт'],
+    [/Менд/gi, 'Мэнд'],
+    [/Мини нерн/gi, 'Мини нэрн'],
+    [/Чини нерн кемб/gi, 'Чини нэрн кэмб'],
+    [/Тана нерн кемб/gi, 'Тана нэрн кэмб'],
+    [/Сән бәәнтә/gi, 'Сянь бяянтэ'],
+    [/Сән бәәтн/gi, 'Сянь бяятн'],
+    [/Сән йовтн/gi, 'Сянь ёвтн'],
+    [/Сән хонвт/gi, 'Сянь хонвт'],
+    [/Сән хонвч/gi, 'Сянь хонвч'],
+    [/Йир сән/gi, 'Йир сянь'],
+    [/Сән/gi, 'Сянь'],
+    [/Ханҗанав/gi, 'Ханджанав'],
+    [/Ханнав/gi, 'Ханнав'],
+    [/Байрлҗанав/gi, 'Байрлджанав'],
+    [/Таньлдсндан байрта бәәнәв/gi, 'Таньлдсндан байрта бяянэв'],
+    [/Дәкн келтн/gi, 'Дякн кэлтн'],
+    [/Би ойлһхшв/gi, 'Би ойлгахшв'],
+    [/сурһульч/gi, 'сургальч'],
+    [/хальмг/gi, 'хальмг'],
+    [/арслң/gi, 'арслнг'],
+    [/Ээҗ/gi, 'Ээдж'],
+    [/Дорҗ/gi, 'Дордж'],
+    [/Кермн/gi, 'Кэрмн'],
+    [/өрүн/gi, 'ёрюн'],
+    [/өдр/gi, 'ёдр'],
+    [/үсн/gi, 'юсн'],
+    [/күүкн/gi, 'кююкн'],
+    [/көвүм/gi, 'кёвюм'],
+    [/нөкд болх/gi, 'нёкд болх'],
+    [/нааднав/gi, 'нааднав'],
+    [/келнәв/gi, 'кэлнэв'],
+    [/үзнәв/gi, 'юзнэв'],
+    [/бәәнәв/gi, 'бяянэв'],
+    [/дуртав/gi, 'дуртав']
+  ];
+  for (var i = 0; i < map.length; i++) {
+    s = s.replace(map[i][0], map[i][1]);
+  }
+  s = s.replace(/ә/g, 'я').replace(/Ә/g, 'Я')
+       .replace(/ө/g, 'ё').replace(/Ө/g, 'Ё')
+       .replace(/ү/g, 'ю').replace(/Ү/g, 'Ю')
+       .replace(/җ/g, 'дж').replace(/Җ/g, 'Дж')
+       .replace(/ң/g, 'нг').replace(/Ң/g, 'Нг')
+       .replace(/һ/g, 'г').replace(/Һ/g, 'Г');
+  return s;
+}
+
 function eSpeak(idx) {
   var m = E_CHAT[idx];
   if (!m || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  var clean = (m.ru || '').replace(/[*#_`~]/g, '');
+  var clean = kalmykToPhonetic(m.ru || '');
   var u = new SpeechSynthesisUtterance(clean);
   u.lang = 'ru-RU';
   var voices = window.speechSynthesis.getVoices();
@@ -23,7 +74,7 @@ function eSpeak(idx) {
     return v.lang.indexOf('ru') !== -1 && (v.name.indexOf('Svetlana') !== -1 || v.name.indexOf('Milena') !== -1 || v.name.indexOf('Google') !== -1);
   })[0];
   if (soft) u.voice = soft;
-  u.rate = 0.92;
+  u.rate = 0.88;
   u.pitch = 1.02;
   window.speechSynthesis.speak(u);
 }
@@ -67,11 +118,11 @@ function eRender() {
 }
 
 function eLocalFallback(q) {
-  var nm = E_NAME ? E_NAME + ', ' : '';
+  var nm = E_NAME ? E_NAME : 'мой дорогой друг';
   if (E_CHAT.length <= 3) {
-    return 'Йир сән! Очень приятно познакомиться, ' + (E_NAME || 'мой дорогой друг') + '! Мендвт! Давай вместе повторим утреннее приветствие: «Сән хонвт, Ээҗ!» (Доброе утро, бабушка!).';
+    return 'Таньлдсндан байрта бәәнәв, ' + nm + '! (Рада знакомству!). Повтори за мной по нашему учебнику: «Мини нерн ' + nm + '» — Меня зовут ' + nm + '. А теперь спроси меня: «Сән бәәнтә, Ээҗ?» (Как Вы поживаете, бабушка?).';
   }
-  return 'Сән, ' + nm + 'какой ты молодец! На уроке ' + E_LESSON + ' мы учим важные слова: «билет», «паспорт», «чемодан» и «ном» (книга). Попробуй сказать мне «Байрлҗанав, Ээҗ!» (Спасибо, бабушка!).';
+  return 'Йир сән, ' + nm + '! (Очень хорошо!). Давай потренируем слова из Урока ' + E_LESSON + ': «Би даснав» (Я учусь), «Би хальмг келнәв» (Я говорю по-калмыцки). Попробуй сказать мне одну из этих фраз!';
 }
 
 function eSend(preset) {
@@ -80,7 +131,7 @@ function eSend(preset) {
   if (!q) return;
   if (inp) inp.value = '';
   if (!E_NAME && q.length < 25) {
-    E_NAME = q.replace(/меня зовут|я\s+/gi, '').trim();
+    E_NAME = q.replace(/меня зовут|мини нерн|я\s+/gi, '').trim();
   }
   E_CHAT.push({ role: 'user', text: q });
   E_CHAT.push({ role: 'eej', kal: '👵🏻 Ээҗ внимательно слушает...', ru: 'Минуточку, подбираю тёплые слова...' });
