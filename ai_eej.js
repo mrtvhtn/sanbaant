@@ -1,4 +1,5 @@
-var E_URL = 'https://kalmyk-eej.' + 'mrtvhtn.workers.dev';
+var E_URL1 = 'https://kalmyk-eej.' + 'mrtvhtn.workers.dev';
+var E_URL2 = 'https://wild-cloud-24ff.' + 'mrtvhtn.workers.dev';
 var E_NAME = '';
 var E_LESSON = 1;
 
@@ -18,7 +19,9 @@ function eSpeak(idx) {
   var u = new SpeechSynthesisUtterance(clean);
   u.lang = 'ru-RU';
   var voices = window.speechSynthesis.getVoices();
-  var soft = voices.filter(function(v) { return v.lang.indexOf('ru') !== -1 && (v.name.indexOf('Svetlana') !== -1 || v.name.indexOf('Milena') !== -1 || v.name.indexOf('Google') !== -1); })[0];
+  var soft = voices.filter(function(v) {
+    return v.lang.indexOf('ru') !== -1 && (v.name.indexOf('Svetlana') !== -1 || v.name.indexOf('Milena') !== -1 || v.name.indexOf('Google') !== -1);
+  })[0];
   if (soft) u.voice = soft;
   u.rate = 0.92;
   u.pitch = 1.02;
@@ -63,6 +66,14 @@ function eRender() {
   box.scrollTop = box.scrollHeight;
 }
 
+function eLocalFallback(q) {
+  var nm = E_NAME ? E_NAME + ', ' : '';
+  if (E_CHAT.length <= 3) {
+    return 'Йир сән! Очень приятно познакомиться, ' + (E_NAME || 'мой дорогой друг') + '! Мендвт! Давай вместе повторим утреннее приветствие: «Сән хонвт, Ээҗ!» (Доброе утро, бабушка!).';
+  }
+  return 'Сән, ' + nm + 'какой ты молодец! На уроке ' + E_LESSON + ' мы учим важные слова: «билет», «паспорт», «чемодан» и «ном» (книга). Попробуй сказать мне «Байрлҗанав, Ээҗ!» (Спасибо, бабушка!).';
+}
+
 function eSend(preset) {
   var inp = document.getElementById('e_inp');
   var q = (preset || (inp ? inp.value : '')).trim();
@@ -75,24 +86,32 @@ function eSend(preset) {
   E_CHAT.push({ role: 'eej', kal: '👵🏻 Ээҗ внимательно слушает...', ru: 'Минуточку, подбираю тёплые слова...' });
   eRender();
 
-  fetch(E_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: q, childName: E_NAME, lesson: E_LESSON })
-  })
-  .then(function(r) { return r.json(); })
+  var payload = JSON.stringify({ message: q, childName: E_NAME, lesson: E_LESSON, mode: 'kalmyk', lang: 'ru' });
+
+  fetch(E_URL1, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload })
+  .then(function(r) { if (!r.ok) throw new Error(); return r.json(); })
   .then(function(d) {
-    E_CHAT.pop();
-    var ans = d.reply || 'Йир сән! Очень приятно с тобой беседовать!';
-    E_CHAT.push({ role: 'eej', kal: '👵🏻 Бабушка Ээҗ (Урок ' + E_LESSON + ' из 16)', ru: ans });
-    eRender();
-    eSpeak(E_CHAT.length - 1);
+    if (!d.reply) throw new Error();
+    finishReply(d.reply);
   })
   .catch(function() {
-    E_CHAT.pop();
-    E_CHAT.push({ role: 'eej', kal: '👵🏻 Мендвт!', ru: 'Проверь интернет — бабушка Ээҗ всегда рада беседе!' });
-    eRender();
+    fetch(E_URL2, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload })
+    .then(function(r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function(d) {
+      if (!d.reply) throw new Error();
+      finishReply(d.reply);
+    })
+    .catch(function() {
+      finishReply(eLocalFallback(q));
+    });
   });
+}
+
+function finishReply(ans) {
+  E_CHAT.pop();
+  E_CHAT.push({ role: 'eej', kal: '👵🏻 Бабушка Ээҗ (Урок ' + E_LESSON + ' из 16)', ru: ans.replace(/\*\*/g, '') });
+  eRender();
+  eSpeak(E_CHAT.length - 1);
 }
 
 function toggleEejModal() {
