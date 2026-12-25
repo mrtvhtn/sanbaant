@@ -40,7 +40,10 @@ function eSpeak(idx) {
   })
   .then(function(r) { return r.json(); })
   .then(function(d) {
-    if (d.audio) {
+    if (d.audioUrl) {
+      E_AUDIO = new Audio(d.audioUrl);
+      E_AUDIO.play().catch(function() { fallbackSpeak(clean); });
+    } else if (d.audio) {
       E_AUDIO = new Audio('data:audio/flac;base64,' + d.audio);
       E_AUDIO.play().catch(function() { fallbackSpeak(clean); });
     } else {
@@ -54,19 +57,28 @@ function fallbackSpeak(clean) {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(clean);
-  u.lang = 'ru-RU'; u.rate = 0.9;
+  u.lang = 'ru-RU';
+  u.rate = 0.9;
   window.speechSynthesis.speak(u);
 }
 
 function eMic() {
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var st = document.getElementById('e_st');
-  if (!SR) { if (st) st.textContent = 'Открой в Chrome или Safari, чтобы говорить голосом'; return; }
+  if (!SR) {
+    if (st) st.textContent = 'Открой в Chrome или Safari, чтобы говорить голосом';
+    return;
+  }
   var r = new SR();
   r.lang = 'ru-RU';
   if (st) st.textContent = '🎙 Бабушка Ээҗ внимательно слушает...';
-  r.onresult = function(e) { if (st) st.textContent = ''; eSend(e.results[0][0].transcript); };
-  r.onerror = function() { if (st) st.textContent = 'Разреши доступ к микрофону в браузере'; };
+  r.onresult = function(e) {
+    if (st) st.textContent = '';
+    eSend(e.results[0][0].transcript);
+  };
+  r.onerror = function() {
+    if (st) st.textContent = 'Разреши доступ к микрофону в браузере';
+  };
   r.start();
 }
 
